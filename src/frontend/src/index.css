@@ -1,0 +1,88 @@
+@import url("https://fonts.googleapis.com/css2?family=Noto+Sans+Devanagari:wght@400;500;600;700;800;900&display=swap");
+
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+@layer base {
+  :root {
+    --radius: 0.625rem;
+    /* Dark theme tokens */
+    --background: 0.07 0 0;
+    --foreground: 0.98 0 0;
+    --card: 0.1 0 0;
+    --card-foreground: 0.98 0 0;
+    --popover: 0.1 0 0;
+    --popover-foreground: 0.98 0 0;
+    --primary: 0.72 0.18 55;
+    --primary-foreground: 0.98 0 0;
+    --secondary: 0.15 0.01 0;
+    --secondary-foreground: 0.9 0 0;
+    --muted: 0.15 0.01 0;
+    --muted-foreground: 0.65 0.01 0;
+    --accent: 0.72 0.18 55;
+    --accent-foreground: 0.98 0 0;
+    --destructive: 0.577 0.245 27.325;
+    --destructive-foreground: 0.985 0 0;
+    --border: 0.2 0.01 0;
+    --input: 0.2 0.01 0;
+    --ring: 0.72 0.18 55;
+    --chart-1: 0.646 0.222 41.116;
+    --chart-2: 0.6 0.118 184.704;
+    --chart-3: 0.398 0.07 227.392;
+    --chart-4: 0.828 0.189 84.429;
+    --chart-5: 0.769 0.188 70.08;
+    --sidebar: 0.07 0 0;
+    --sidebar-foreground: 0.98 0 0;
+    --sidebar-primary: 0.72 0.18 55;
+    --sidebar-primary-foreground: 0.98 0 0;
+    --sidebar-accent: 0.15 0.01 0;
+    --sidebar-accent-foreground: 0.9 0 0;
+    --sidebar-border: 0.2 0.01 0;
+    --sidebar-ring: 0.72 0.18 55;
+  }
+
+  * {
+    @apply border-border;
+  }
+
+  body {
+    @apply bg-background text-foreground;
+    background-color: #080808;
+    font-family: "Noto Sans Devanagari", sans-serif;
+  }
+
+  html {
+    scroll-behavior: smooth;
+  }
+}
+
+/* Pulsing logo glow animation */
+@keyframes pulse-glow {
+  0%,
+  100% {
+    box-shadow: 0 0 60px 20px rgba(255, 107, 0, 0.45), 0 0 120px 40px
+      rgba(255, 107, 0, 0.2);
+  }
+  50% {
+    box-shadow: 0 0 80px 28px rgba(255, 107, 0, 0.65), 0 0 160px 55px
+      rgba(255, 107, 0, 0.3);
+  }
+}
+
+.logo-ring {
+  animation: pulse-glow 3s ease-in-out infinite;
+}
+
+/* Glassmorphism link button hover */
+.link-btn {
+  transition: transform 0.22s ease, box-shadow 0.22s ease, border-color 0.22s
+    ease;
+}
+
+.link-btn:hover {
+  transform: scale(1.03);
+  border-color: rgba(255, 140, 0, 0.9) !important;
+  box-shadow: 0 0 28px rgba(255, 107, 0, 0.5), inset 0 1px 0
+    rgba(255, 255, 255, 0.08) !important;
+}
